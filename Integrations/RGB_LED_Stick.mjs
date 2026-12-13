@@ -1,4 +1,4 @@
-import { light, enumLookup } from 'zigbee-herdsman-converters/lib/modernExtend';
+import { light, enumLookup, identify } from 'zigbee-herdsman-converters/lib/modernExtend';
 
 // Constants
 const effectLookup = {
@@ -23,5 +23,6 @@ export default {
             description: 'LED light effect',
             access: 'ALL',
         }),
+        identify(),
     ],
 };

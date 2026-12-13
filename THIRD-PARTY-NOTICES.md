@@ -2,30 +2,30 @@
 
 The firmware images in the `Binaries` folder of this repository, `bootloader.bin` and `RGB_LED_Stick.bin`, contain the third-party software listed below. Each component remains under its own license, which the license of this repository does not change. This file reproduces the copyright notices and license texts that those licenses require to accompany the binaries.
 
-The list was derived from the linker maps of the firmware build (ESP-IDF v6.1, toolchain esp-15.2.0_20251204), so it covers what is linked into the two images rather than everything ESP-IDF contains. `bootloader.bin` is the ESP-IDF second-stage bootloader and consists of ESP-IDF code only. All other components are in `RGB_LED_Stick.bin`. The remaining images, `partition-table.bin` and `ota_data_initial.bin`, hold data only. Software stored in the ROM of the chip is not part of these files.
+The list was derived from the linker maps and the debug data of the firmware build (ESP-IDF v6.1.1, toolchain esp-15.2.0_20251204), so it covers what is linked into the two images rather than everything ESP-IDF contains. `bootloader.bin` is the ESP-IDF second-stage bootloader and consists of ESP-IDF code only, compiled with the RISC-V register definitions listed below. All other components are in `RGB_LED_Stick.bin`. The remaining image, `partition-table.bin`, holds data only. Software stored in the ROM of the chip is not part of these files.
 
 ## Components
 
 | Component | Version | License | Copyright |
 | --- | --- | --- | --- |
-| [ESP-IDF](https://github.com/espressif/esp-idf) | 6.1 | Apache-2.0 | Espressif Systems (Shanghai) CO LTD |
-| [ESP Zigbee library](https://github.com/espressif/esp-zigbee-sdk) (esp-zigbee-lib) | 2.0.5 | Apache-2.0 | Espressif Systems (Shanghai) CO LTD |
-| [ESP PHY library](https://github.com/espressif/esp-phy-lib) | commit 5695f4f | Apache-2.0 | Espressif Systems (Shanghai) CO LTD |
-| [ESP coexistence library](https://github.com/espressif/esp-coex-lib) | commit ddc56fa | Apache-2.0 | Espressif Systems (Shanghai) CO LTD |
-| [led_strip](https://github.com/espressif/idf-extra-components/tree/master/led_strip) | 3.0.3 | Apache-2.0 | Espressif Systems (Shanghai) CO LTD |
-| [Mbed TLS](https://github.com/espressif/mbedtls) with TF-PSA-Crypto | 4.1.0 and 1.1.0 | Apache-2.0 | The Mbed TLS Contributors |
+| [ESP-IDF](https://github.com/espressif/esp-idf) | 6.1.1 | Apache-2.0 | Espressif Systems (Shanghai) CO LTD |
+| [ESP Zigbee library](https://github.com/espressif/esp-zigbee-sdk) (esp-zigbee-lib) | 2.1.1 | Apache-2.0 | Espressif Systems (Shanghai) CO LTD |
+| [ESP PHY library](https://github.com/espressif/esp-phy-lib) | commit 20f1db0 | Apache-2.0 | Espressif Systems (Shanghai) CO LTD |
+| [ESP coexistence library](https://github.com/espressif/esp-coex-lib) | commit c758e7b | Apache-2.0 | Espressif Systems (Shanghai) CO LTD |
+| [led_strip](https://github.com/espressif/idf-extra-components/tree/master/led_strip) | 3.1.1 | Apache-2.0 | Espressif Systems (Shanghai) CO LTD |
+| [Mbed TLS](https://github.com/espressif/mbedtls) with TF-PSA-Crypto | 4.1.1 and 1.1.1 | Apache-2.0 | The Mbed TLS Contributors |
 | [FreeRTOS Kernel](https://github.com/FreeRTOS/FreeRTOS-Kernel) | 10.5.1, modified by Espressif | MIT | Amazon.com, Inc. or its affiliates |
 | [picolibc](https://github.com/picolibc/picolibc) | 1.8.10 | BSD-3-Clause and other permissive licenses | Keith Packard and others |
-| newlib string routines | as included in ESP-IDF 6.1 | BSD-2-Clause | SiFive Inc.; Red Hat, Inc. |
+| newlib string routines | as included in ESP-IDF 6.1.1 | BSD-2-Clause | SiFive Inc.; Red Hat, Inc. |
 | [TLSF allocator](https://github.com/espressif/tlsf) | commit 2867f68 | BSD-3-Clause | Matthew Conte |
-| RISC-V register definitions | as included in ESP-IDF 6.1 | BSD-3-Clause | The Regents of the University of California; The libfemto authors |
-| FreeBSD byte order functions | as included in ESP-IDF 6.1 | BSD-2-Clause | Thomas Moestl; Francesco Giancane |
-| Undefined behavior sanitizer runtime | as included in ESP-IDF 6.1 | BSD-2-Clause | Linaro Limited |
-| GNU C++ runtime library (libstdc++) | 15.2.0 | GPL-3.0-or-later WITH GCC-exception-3.1 | Free Software Foundation, Inc. |
+| RISC-V register definitions | as included in ESP-IDF 6.1.1 | BSD-3-Clause | The Regents of the University of California; The libfemto authors |
+| FreeBSD byte order functions | as included in ESP-IDF 6.1.1 | BSD-2-Clause | Thomas Moestl; Francesco Giancane |
+| Undefined behavior sanitizer runtime | as included in ESP-IDF 6.1.1 | BSD-2-Clause | Linaro Limited |
+| GNU C++ runtime library (libstdc++) | 15.2.0 | GPL-3.0-or-later WITH GCC-exception-3.1 | Free Software Foundation, Inc.; Hewlett-Packard Company; Silicon Graphics Computer Systems, Inc. |
 
 ## Espressif Components
 
-ESP-IDF, the ESP Zigbee library, the ESP PHY library, the ESP coexistence library and the led_strip driver are licensed under the Apache License, Version 2.0, reproduced in full under "Apache License 2.0" below. Espressif distributes the Zigbee, PHY and coexistence libraries in binary form. None of these components includes a NOTICE file.
+ESP-IDF, the ESP Zigbee library, the ESP PHY library, the ESP coexistence library and the led_strip driver are licensed under the Apache License, Version 2.0, reproduced in full under "Apache License 2.0" below. Espressif distributes the Zigbee, PHY and coexistence libraries in binary form. None of the linked components includes a NOTICE file.
 
 ```text
 Copyright 2010-2026 Espressif Systems (Shanghai) CO LTD
@@ -69,7 +69,7 @@ SOFTWARE.
 
 ## picolibc
 
-The application image links 20 object files from the picolibc C library: the formatted output functions and a few support routines. The table lists their source files with the copyright and license that the picolibc copyright file records for them. The last column gives the name under which that file carries the license text.
+The application image links 20 object files from the picolibc C library: the formatted output functions and a few support routines. The table lists their source files, and then four files that these sources include and that also own code in the image, with the copyright and license that the picolibc copyright file records for them. The last column gives the name under which that file carries the license text.
 
 | Source files in `newlib/libc/` | Copyright | License |
 | --- | --- | --- |
@@ -85,6 +85,9 @@ The application image links 20 object files from the picolibc C library: the for
 | `tinystdio/vfprintf.c` | 2002, Alexander Popov (sasho@vip.bg)<br>2002,2004,2005 Joerg Wunsch<br>2005, Helmut Wallner<br>2007, Dmitry Xmelkov | BSD-3-Clause (`BSD3-13`) |
 | `tinystdio/vprintf.c` | 2005, Joerg Wunsch | BSD-3-Clause (`BSD3-13`) |
 | `tinystdio/vsnprintf.c` | 2003, Joerg Wunsch | BSD-3-Clause (`BSD3-13`) |
+| `tinystdio/ryu/common.h`, `tinystdio/ryu/d2s_intrinsics.h` | 2018 Ulf Adams | Apache-2.0 OR BSL-1.0 (`Other-23`) |
+| `tinystdio/stdio_private.h` | 2002,2005 Joerg Wunsch | BSD-3-Clause (`BSD3-13`) |
+| `tinystdio/ultoa_invert.c` | 2017 Keith Packard | BSD-3-Clause (`BSD3-13`) |
 
 The floating-point conversion code by Ulf Adams is offered under the Apache License, Version 2.0, or the Boost Software License, Version 1.0. This firmware uses it under the Apache License, Version 2.0.
 
@@ -108,7 +111,7 @@ A PARTICULAR PURPOSE.  A copy of this license is available at
 http://www.opensource.org/licenses.
 ```
 
-Files `memmove.c`, `memcmp.c`, `strncmp.c`, `strncpy.c`:
+Files `memmove.c`, `memcmp.c`, `strncmp.c`, `strncpy.c` and the header `string/local.h`:
 
 ```text
 Copyright (c) 1994-2009  Red Hat, Inc. All rights reserved.
@@ -352,6 +355,32 @@ You should have received a copy of the GNU General Public License and
 a copy of the GCC Runtime Library Exception along with this program;
 see the files COPYING3 and COPYING.RUNTIME respectively.  If not, see
 <http://www.gnu.org/licenses/>.
+```
+
+The storage code of ESP-IDF (`components/nvs_flash`) is compiled with templates from headers of the same library. Two of these headers, `bits/stl_algobase.h` and `bits/stl_algo.h`, also carry the following notices, in `bits/stl_algo.h` with the year 1996 in the second one:
+
+```text
+Copyright (c) 1994
+Hewlett-Packard Company
+
+Permission to use, copy, modify, distribute and sell this software
+and its documentation for any purpose is hereby granted without fee,
+provided that the above copyright notice appear in all copies and
+that both that copyright notice and this permission notice appear
+in supporting documentation.  Hewlett-Packard Company makes no
+representations about the suitability of this software for any
+purpose.  It is provided "as is" without express or implied warranty.
+
+Copyright (c) 1996-1998
+Silicon Graphics Computer Systems, Inc.
+
+Permission to use, copy, modify, distribute and sell this software
+and its documentation for any purpose is hereby granted without fee,
+provided that the above copyright notice appear in all copies and
+that both that copyright notice and this permission notice appear
+in supporting documentation.  Silicon Graphics makes no
+representations about the suitability of this software for any
+purpose.  It is provided "as is" without express or implied warranty.
 ```
 
 The GCC Runtime Library Exception permits programs compiled with GCC, including proprietary ones, to use this runtime library. Its text follows. The GNU General Public License, version 3, is available at <https://www.gnu.org/licenses/gpl-3.0.html>.

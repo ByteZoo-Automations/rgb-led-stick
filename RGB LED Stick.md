@@ -33,7 +33,7 @@ The RGB LED Stick Zigbee Device consists of the following parts:
   * [B3B-XH-A](https://www.digikey.com/en/products/detail/jst-sales-america-inc/B3B-XH-A/1651046)
   * [JST-XH 2.5mm Connector Kit](https://www.amazon.com/dp/B0DYJF6N6F)
 * 2x: JST-XH Connector (3-Pin, Female)
-  * [XHP-3](https://www.digikey.com/en/products/detail/jst-sales-america-inc/XHP-3/1651017)
+  * [XHP-3](https://www.digikey.com/en/products/detail/jst-sales-america-inc/XHP-3/1651017) with 6x Crimp Contact [SXH-001T-P0.6](https://www.digikey.com/en/products/detail/jst-sales-america-inc/SXH-001T-P0-6/527370) (the housings come without contacts)
   * [JST-XH 2.5mm Connector Kit](https://www.amazon.com/dp/B0DYJF6N6F)
 * 1x: USB Charging Cable
   * [USB Fast Charging Cable](https://www.amazon.com/dp/B085SBKFJR)
@@ -119,7 +119,7 @@ python -m esptool --chip esp32c6 --port /dev/ttyACM0 --baud 460800 --before defa
 * Home Assistant (ZHA): Use the [RGB_LED_Stick.py](./Integrations/RGB_LED_Stick.py) quirk (quirks v2) in the Zigbee Home Automation integration. Copy the file into the custom quirks folder set with `custom_quirks_path` in the `zha` section of `configuration.yaml`, restart Home Assistant, and then pair the device. The quirk is not needed when the device is connected through Zigbee2MQTT.
 
 > [!NOTE]
-> The external converter is written for Zigbee2MQTT 2.2.0 or later and the quirk for Home Assistant 2026.8 or later. In Home Assistant the device appears as a dimmable light plus an `Effect` selector (`Fade`, `Wipe`, `Flash`), whether it is connected through ZHA or through Zigbee2MQTT. In the Zigbee2MQTT device page the same values appear as `state`, `brightness` and `effect` (`fade`, `wipe`, `flash`).
+> The external converter is written for Zigbee2MQTT 2.2.0 or later and the quirk for Home Assistant 2026.8 or later. Connected through ZHA, the device appears in Home Assistant as a dimmable light plus an `Effect` selector (`Fade`, `Wipe`, `Flash`). Connected through Zigbee2MQTT, the effect belongs to the light itself: the light entity offers the effects `fade`, `wipe` and `flash`, and the separate `Effect` selector entity is created disabled (enable it in the entity's settings if you prefer a selector). In the Zigbee2MQTT device page the values appear as `state`, `brightness` and `effect` (`fade`, `wipe`, `flash`), next to an `identify` button.
 
 ## Device Usage
 

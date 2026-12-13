@@ -11,7 +11,7 @@ The device has two parts, joined by a short three-wire cable:
 * Controller: A Seeed Studio XIAO ESP32-C6 module on a small custom circuit board, housed in a 3D-printed box. It runs the Zigbee radio and the firmware, and it is powered through its USB-C port from any 5 V USB adapter that supplies at least 0.5 A. The board adds a level shifter for a clean LED data signal and a resettable fuse.
 * RGB LED Stick: A bar of eight WS2812B color LEDs, the kind used in addressable LED strips, in its own 3D-printed case. Both cases come in a desk version and a wall-mount version.
 
-Everything needed to build the device is in this repository: the [Gerber files](./Gerbers) for the circuit board, the [print files](./Parts) for the cases, the [prebuilt firmware](./Binaries), the [Home Assistant and Zigbee2MQTT definitions](./Integrations), and the [assembly diagram and the board polarity guide](./Guides). The files are firmware version 1.0.1 and revision 1.2 of the circuit board. The design sources of the circuit board and the cases and the source code of the firmware are not included.
+Everything needed to build the device is in this repository: the [Gerber files](./Gerbers) for the circuit board, the [print files](./Parts) for the cases, the [prebuilt firmware](./Binaries), the [Home Assistant and Zigbee2MQTT definitions](./Integrations), and the [assembly diagram and the board polarity guide](./Guides). The files are firmware version 1.0.2 and revision 1.3 of the circuit board. The design sources of the circuit board and the cases and the source code of the firmware are not included.
 
 ## Features
 
